@@ -2,7 +2,7 @@
 
 Renders the 3D word at the moment it has lined up (with no logo mixed in) and the logo
 at the same resolution, then compares each letter's edges in pixels.
-Usage: python -m launch_screen.check_logo_alignment
+Usage: python -m launch_screen.check_logo_alignment [--4k]
 """
 
 import sys
@@ -18,7 +18,7 @@ from .logos import render_logo
 from .renderer import Renderer
 from .styles import LogoFlat
 
-W, H = 2560, 1440
+W, H = (3840, 2160) if "--4k" in sys.argv else (2560, 1440)
 OUT = Path(__file__).parent / "out"
 
 
@@ -62,7 +62,7 @@ def main():
     raw = gl.glReadPixels(0, 0, W, H, gl.GL_RGB, gl.GL_UNSIGNED_BYTE)
     word = np.frombuffer(raw, dtype=np.uint8).reshape(H, W, 3)[::-1]
 
-    image = render_logo("flat")
+    image = render_logo("flat", H)
     bits = image.bits()
     bits.setsize(image.sizeInBytes())
     logo = np.frombuffer(bytes(bits), dtype=np.uint8).reshape(H, W, 4)[:, :, :3]

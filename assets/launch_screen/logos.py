@@ -99,11 +99,13 @@ def _world(scale, cx=WIDTH / 2, cy=HEIGHT / 2):
 
 
 def _fill(painter, path, colour, transform):
-    painter.setTransform(transform)
+    # Combine with the canvas scale render_logo sets, rather than replacing it.
+    painter.save()
+    painter.setTransform(transform, True)
     painter.setPen(Qt.PenStyle.NoPen)
     painter.setBrush(QBrush(colour))
     painter.drawPath(path)
-    painter.resetTransform()
+    painter.restore()
 
 
 def _flat(painter):
@@ -181,11 +183,13 @@ def _symbol(painter):
 DESIGNS = {"flat": _flat, "line": _line, "mirror": _mirror, "symbol": _symbol}
 
 
-def render_logo(key):
-    """Draw one logo to an RGBA8888 image."""
-    image = QImage(WIDTH, HEIGHT, QImage.Format.Format_RGBA8888)
+def render_logo(key, height=HEIGHT):
+    """Draw one logo to an RGBA8888 image, `height` pixels tall at 16:9."""
+    scale = height / HEIGHT
+    image = QImage(round(WIDTH * scale), height, QImage.Format.Format_RGBA8888)
     image.fill(STAGE)
     painter = QPainter(image)
+    painter.scale(scale, scale)
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
     painter.setRenderHint(QPainter.RenderHint.TextAntialiasing)
     DESIGNS[key](painter)

@@ -17,3 +17,6 @@ GEMINI.md
 # Rendered test footage
 assets/launch_screen/out/
 *.mp4
+
+# Final videos live here and are stored with Git LFS (see .gitattributes)
+!assets/video/*.mp4

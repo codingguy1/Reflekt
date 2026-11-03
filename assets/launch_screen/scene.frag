@@ -432,7 +432,14 @@ vec3 aces(vec3 x) {
 
 void main() {
   vec3 c = vec3(0.0);
-  if (uAA >= 2) {
+  if (uAA >= 4) {
+    // Rotated grid, for final renders.
+    c += render(gl_FragCoord.xy + vec2(-0.375, -0.125));
+    c += render(gl_FragCoord.xy + vec2(0.125, -0.375));
+    c += render(gl_FragCoord.xy + vec2(0.375, 0.125));
+    c += render(gl_FragCoord.xy + vec2(-0.125, 0.375));
+    c *= 0.25;
+  } else if (uAA >= 2) {
     c += render(gl_FragCoord.xy + vec2(-0.25, -0.125));
     c += render(gl_FragCoord.xy + vec2(0.25, 0.125));
     c *= 0.5;

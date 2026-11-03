@@ -39,6 +39,8 @@ class Renderer:
         self.size = (0, 0)
         self._locations = {}
         self.logo_textures = {}
+        # Logos are drawn as vectors, so a taller canvas keeps them sharp at 4K.
+        self.logo_height = 1440
         self.gpu_name = gl.glGetString(gl.GL_RENDERER).decode()
 
     def _resize(self, w, h):
@@ -83,9 +85,9 @@ class Renderer:
         if key is None:
             gl.glBindTexture(gl.GL_TEXTURE_2D, 0)
             return
-        tex = self.logo_textures.get(key)
+        tex = self.logo_textures.get((key, self.logo_height))
         if tex is None:
-            image = render_logo(key)
+            image = render_logo(key, self.logo_height)
             data = image.bits()
             data.setsize(image.sizeInBytes())
             tex = gl.glGenTextures(1)
@@ -99,7 +101,7 @@ class Renderer:
             gl.glTexParameteri(gl.GL_TEXTURE_2D, gl.GL_TEXTURE_MAG_FILTER, gl.GL_LINEAR)
             gl.glTexParameteri(gl.GL_TEXTURE_2D, gl.GL_TEXTURE_WRAP_S, gl.GL_CLAMP_TO_EDGE)
             gl.glTexParameteri(gl.GL_TEXTURE_2D, gl.GL_TEXTURE_WRAP_T, gl.GL_CLAMP_TO_EDGE)
-            self.logo_textures[key] = tex
+            self.logo_textures[(key, self.logo_height)] = tex
         gl.glBindTexture(gl.GL_TEXTURE_2D, tex)
 
     def render(self, w, h, state, aa=1):
