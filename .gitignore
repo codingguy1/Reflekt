@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# AI agent files
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.t3/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# Rendered test footage
+assets/launch_screen/out/
+*.mp4
+
+# Final videos live here and are stored with Git LFS (see .gitattributes)
+!assets/video/*.mp4
